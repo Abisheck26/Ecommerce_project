@@ -1,0 +1,17 @@
+<div class="dashboard">
+    <h2>Hospital Dashboard</h2>
+  
+    <div class="cards">
+      <div class="card">👩‍⚕️ Patients: {{ totalPatients }}</div>
+      <div class="card">🧑‍⚕️ Staff: {{ totalStaff }}</div>
+      <div class="card">📅 Appointments: {{ totalAppointments }}</div>
+    </div>
+  
+    <h3>⚠️ Low Stock Inventory</h3>
+    <ul>
+      <li *ngFor="let item of lowStockItems">
+        {{ item.itemName }} ({{ item.quantity }} left)
+      </li>
+    </ul>
+  </div>
+  

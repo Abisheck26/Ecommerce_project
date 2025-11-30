@@ -1,0 +1,75 @@
+<div class="staff-container">
+    <h2>Staff Management</h2>
+  
+    <!-- Add staff form -->
+    <form [formGroup]="staffForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" formControlName="name" />
+      </div>
+  
+      <div class="form-group">
+        <label>Role</label>
+        <select formControlName="role">
+          <option value="">-- Select Role --</option>
+          <option>Doctor</option>
+          <option>Nurse</option>
+          <option>Receptionist</option>
+          <option>Admin</option>
+        </select>
+      </div>
+  
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" formControlName="department" />
+      </div>
+  
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" formControlName="email" />
+      </div>
+  
+      <div class="form-group">
+        <label>Phone</label>
+        <input type="text" formControlName="phone" />
+      </div>
+  
+      <button type="submit" [disabled]="staffForm.invalid">Add Staff</button>
+    </form>
+  
+    <!-- Messages -->
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  
+    <!-- Staff List -->
+    <h3>Existing Staff</h3>
+    <table *ngIf="staffList.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Department</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let staff of staffList">
+          <td>{{ staff.id }}</td>
+          <td>{{ staff.name }}</td>
+          <td>{{ staff.role }}</td>
+          <td>{{ staff.department }}</td>
+          <td>{{ staff.email }}</td>
+          <td>{{ staff.phone }}</td>
+          <td>
+            <button (click)="deleteStaff(staff.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <p *ngIf="staffList.length === 0">No staff members found.</p>
+  </div>
+  

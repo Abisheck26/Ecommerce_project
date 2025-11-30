@@ -1,0 +1,48 @@
+<div class="prescription-container">
+    <h2>Prescription Management</h2>
+  
+    <form [formGroup]="prescriptionForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Patient ID</label>
+        <input type="number" formControlName="patientId" />
+        <div class="error" *ngIf="prescriptionForm.get('patientId')?.touched && prescriptionForm.get('patientId')?.invalid">
+          Patient ID is required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Doctor Name</label>
+        <input type="text" formControlName="doctorName" />
+        <div class="error" *ngIf="prescriptionForm.get('doctorName')?.touched && prescriptionForm.get('doctorName')?.invalid">
+          Doctor name is required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Diagnosis</label>
+        <input type="text" formControlName="diagnosis" />
+        <div class="error" *ngIf="prescriptionForm.get('diagnosis')?.touched && prescriptionForm.get('diagnosis')?.invalid">
+          Diagnosis is required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Medicines</label>
+        <textarea formControlName="medicines"></textarea>
+        <div class="error" *ngIf="prescriptionForm.get('medicines')?.touched && prescriptionForm.get('medicines')?.invalid">
+          Medicines are required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea formControlName="notes"></textarea>
+      </div>
+  
+      <button type="submit" [disabled]="prescriptionForm.invalid">Save Prescription</button>
+    </form>
+  
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+  

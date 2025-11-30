@@ -1,0 +1,67 @@
+<div class="inventory-container">
+    <h2>Inventory Management</h2>
+  
+    <!-- Add inventory form -->
+    <form [formGroup]="inventoryForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Item Name</label>
+        <input type="text" formControlName="itemName" />
+      </div>
+  
+      <div class="form-group">
+        <label>Category</label>
+        <select formControlName="category">
+          <option value="">-- Select Category --</option>
+          <option>Medicine</option>
+          <option>Equipment</option>
+          <option>Supplies</option>
+        </select>
+      </div>
+  
+      <div class="form-group">
+        <label>Quantity</label>
+        <input type="number" formControlName="quantity" />
+      </div>
+  
+      <div class="form-group">
+        <label>Supplier</label>
+        <input type="text" formControlName="supplier" />
+      </div>
+  
+      <button type="submit" [disabled]="inventoryForm.invalid">Add Item</button>
+    </form>
+  
+    <!-- Messages -->
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  
+    <!-- Inventory List -->
+    <h3>Inventory List</h3>
+    <table *ngIf="inventoryList.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Item Name</th>
+          <th>Category</th>
+          <th>Quantity</th>
+          <th>Supplier</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of inventoryList">
+          <td>{{ item.id }}</td>
+          <td>{{ item.itemName }}</td>
+          <td>{{ item.category }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.supplier }}</td>
+          <td>
+            <button (click)="deleteItem(item.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <p *ngIf="inventoryList.length === 0">No items found in inventory.</p>
+  </div>
+  

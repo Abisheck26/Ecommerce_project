@@ -1,0 +1,51 @@
+<div class="appointment-container">
+    <h2>Book an Appointment</h2>
+  
+    <form [formGroup]="appointmentForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Patient ID</label>
+        <input type="number" formControlName="patientId" />
+        <div class="error" *ngIf="appointmentForm.get('patientId')?.touched && appointmentForm.get('patientId')?.invalid">
+          Patient ID is required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Doctor Name</label>
+        <input type="text" formControlName="doctorName" />
+        <div class="error" *ngIf="appointmentForm.get('doctorName')?.touched && appointmentForm.get('doctorName')?.invalid">
+          Doctor name is required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Appointment Date</label>
+        <input type="date" formControlName="appointmentDate" />
+        <div class="error" *ngIf="appointmentForm.get('appointmentDate')?.touched && appointmentForm.get('appointmentDate')?.invalid">
+          Appointment date is required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Appointment Time</label>
+        <input type="time" formControlName="appointmentTime" />
+        <div class="error" *ngIf="appointmentForm.get('appointmentTime')?.touched && appointmentForm.get('appointmentTime')?.invalid">
+          Appointment time is required
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label>Reason</label>
+        <textarea formControlName="reason"></textarea>
+        <div class="error" *ngIf="appointmentForm.get('reason')?.touched && appointmentForm.get('reason')?.invalid">
+          Reason is required
+        </div>
+      </div>
+  
+      <button type="submit" [disabled]="appointmentForm.invalid">Book Appointment</button>
+    </form>
+  
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+  
